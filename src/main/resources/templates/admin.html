@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Administration</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff5f5;
+               display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+        .card { background: white; padding: 35px; border-radius: 12px; text-align: center;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 4px solid #e74c3c; width: 400px; }
+        h2 { color: #e74c3c; margin-bottom: 10px; }
+        p { color: #666; margin-bottom: 25px; }
+        .btn-logout { background: #e74c3c; color: white; border: none; padding: 10px 25px;
+                      border-radius: 6px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>Panneau Administrateur</h2>
+    <p>Section reservee aux comptes ayant le role <strong>ADMIN</strong>.</p>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="btn-logout">Se deconnecter</button>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Connexion</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-box {
+            background: white;
+            padding: 40px 35px;
+            border-radius: 12px;
+            width: 350px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+        h2 { color: #1a1a2e; text-align: center; margin-bottom: 25px; font-size: 22px; }
+        label { display: block; font-size: 13px; color: #555; margin-bottom: 4px; margin-top: 14px; }
+        input[type="text"], input[type="password"] {
+            width: 100%; padding: 10px 12px;
+            border: 1px solid #ddd; border-radius: 6px;
+            font-size: 14px; transition: border 0.2s;
+        }
+        input:focus { outline: none; border-color: #1a1a2e; }
+        button {
+            width: 100%; margin-top: 22px; padding: 12px;
+            background: #1a1a2e; color: white; border: none;
+            border-radius: 6px; font-size: 15px; cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover { background: #16213e; }
+        .msg-error { color: #c0392b; font-size: 13px; margin-top: 12px; text-align: center; }
+        .msg-success { color: #27ae60; font-size: 13px; margin-top: 12px; text-align: center; }
+    </style>
+</head>
+<body>
+<div class="login-box">
+    <h2>Authentification</h2>
+    <form th:action="@{/authenticate}" method="post">
+        <label for="username">Nom d'utilisateur</label>
+        <input type="text" id="username" name="username" placeholder="Votre identifiant" required>
+
+        <label for="password">Mot de passe</label>
+        <input type="password" id="password" name="password" placeholder="Votre mot de passe" required>
+
+        <button type="submit">Se connecter</button>
+    </form>
+
+    <p th:if="${param.error}" class="msg-error">Identifiants incorrects, veuillez reessayer.</p>
+    <p th:if="${param.logout}" class="msg-success">Vous avez ete deconnecte avec succes.</p>
+    <p th:if="${param.expired}" class="msg-error">Votre session a expire, reconnectez-vous.</p>
+</div>
+</body>
+</html>
